@@ -1,5 +1,7 @@
 # Deskmate
 
+**Live demo: https://deskmate-ihvv.onrender.com** (free hosting, so the first visit can take a minute)
+
 **Agent assist for a support desk: finds the policy that answers a customer's message, drafts a reply with its source, and says when a person should take over.**
 
 ![Deskmate suggesting a sourced reply about a double charge](docs/deskmate.png)
