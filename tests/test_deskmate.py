@@ -54,6 +54,12 @@ def test_private_details_are_masked(ask):
     assert mask("bill of 12000 for 24 months")[1] == []
 
 
+@pytest.mark.parametrize("extra", [", call 9876543210", ", mail me at a@b.com", ", card 4111 1111 1111 1111"])
+def test_private_details_do_not_change_the_suggestion(ask, extra):
+    plain, detailed = ask("you charged me twice"), ask("you charged me twice" + extra)
+    assert detailed["suggestion"]["id"] == plain["suggestion"]["id"] == "refund"
+
+
 def test_upset_customer_gets_an_apology_first(ask):
     assert ask("this is the third time my internet is slow!!")["suggestion"]["reply"].startswith("I understand")
 
